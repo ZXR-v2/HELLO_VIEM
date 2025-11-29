@@ -7,17 +7,18 @@ import { mainnet } from 'viem/chains';
 
 // 添加 window.ethereum 的类型定义
 declare global {
-    interface Window {
-        ethereum?: {
-            request: (args: { method: string; params?: any[] }) => Promise<any>;
-            on: (event: string, callback: (params: any) => void) => void;
-            removeListener: (event: string, callback: (params: any) => void) => void;
-        };
-    }
+  interface Window {
+    ethereum?: {
+      request: (args: { method: string; params?: any[] }) => Promise<any>;
+      on: (event: string, callback: (params: any) => void) => void;
+      removeListener: (event: string, callback: (params: any) => void) => void;
+    };
+  }
 }
 
+
 export default function SiwePage() {
-    const [address, setAddress] = useState<`0x${string}` | undefined>();
+    const [address, setAddress] = useState<string | undefined>();
     const [isConnected, setIsConnected] = useState(false);
     const [isAuthenticated, setIsAuthenticated] = useState(false);
     const [error, setError] = useState<string>('');
@@ -37,8 +38,9 @@ export default function SiwePage() {
         }
 
         try {
-            const [address] = await window.ethereum.request({ method: 'eth_requestAccounts' });
-            setAddress(address as `0x${string}`);
+            const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
+            const connected = Array.isArray(accounts) ? accounts[0] : accounts;
+            setAddress(connected as string);
             setIsConnected(true);
             setError('');
         } catch (error) {
@@ -52,14 +54,15 @@ export default function SiwePage() {
         if (!address || !window.ethereum) return;
 
         try {
+            const provider = (window as any).ethereum;
             const walletClient = createWalletClient({
                 chain: mainnet,
-                transport: custom(window.ethereum),
+                transport: custom(provider as any),
             });
 
             // 创建 SIWE 消息
             const message = createSiweMessage({
-                address,
+                address: address as any,
                 chainId: mainnet.id,
                 domain: window.location.hostname,
                 nonce: Math.random().toString(36).substring(2),
@@ -70,7 +73,7 @@ export default function SiwePage() {
 
             // 请求用户签名
             const signature = await walletClient.signMessage({
-                account: address,
+                account: address as any,
                 message,
             });
 

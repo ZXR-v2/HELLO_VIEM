@@ -62,3 +62,10 @@ RPC_URL=你的 RPC 节点地址
 2. 使用正确的网络配置（Sepolia/Foundry）
 3. 妥善保管私钥，不要泄露
 4. 建议在测试网络上进行测试
+
+先授权给TokenBank合约：
+![alt text](e770fa096207946bccbb370a59f0ca02.png)
+再点击存款给TokenBank合约
+![alt text](599ec0e261c56289b07a19de5ed0439c.png)
+当前TokenBank的存款是200000 S6Token
+![alt text](b9a2e5a2ad6f10368f8cd255d779de54.png)

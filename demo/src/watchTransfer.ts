@@ -13,7 +13,7 @@ import ERC20_ABI from './abis/MyERC20.json' with { type: 'json' };
 
 dotenv.config();
 
-const ERC20_ADDRESS = "0x1613beB3B2C4f22Ee086B2b38C1476A3cE7f78E8";
+const ERC20_ADDRESS = "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512";
 
 const main = async () => {
     // 创建公共客户端
